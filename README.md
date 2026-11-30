@@ -1,50 +1,70 @@
-# Shane Morton — Personal Site Template
+# Shane Morton — Personal Site
 
-A 4-page personal site (Home, Projects, Writing, Video) styled as a retro
-desktop-OS "windows" theme, ready to host on GitHub Pages.
+A small personal site (Home, Projects, Video/Writing) with a retro "desktop
+windows" look. Plain HTML, CSS and JS, with no build step. It's hosted on
+GitHub Pages and deploys automatically when `main` changes.
 
-## Structure
+## Files
 
 ```
-index.html          Homepage: taskbar nav, About Me, Featured Work trifold
-projects.html        Engineering Projects — pulled from your portfolio pptx
-writing.html          Expandable/collapsible writing samples
-video.html            YouTube embeds + channel/Instagram links
-assets/css/style.css  All styling (one shared stylesheet)
-assets/js/script.js   Accordion expand/collapse logic (writing.html only)
-assets/img/           Photos + project images pulled from your portfolio deck
-assets/docs/          Resume + Engineering Portfolio PDFs (linked from the nav)
+index.html           Home: About, coursework, featured work, skills
+projects.html        Engineering projects
+video.html           Video embeds and writing samples
+writing.html         Old standalone writing page (not linked from the nav)
+assets/css/style.css All styling
+assets/js/script.js  Mobile menu + writing accordion
+assets/img/          Photos and project images
+assets/docs/         Resume and portfolio PDFs
 ```
 
-## To customize
+## Test it locally (Windows)
 
-1. **Resume** — replace `assets/docs/Shane-Morton-Resume.pdf` with your real
-   resume, keeping the same file name (or update the `href` in each page's
-   nav bar if you rename it).
-2. **Engineering Portfolio (PDF)** — already your real portfolio, converted
-   straight from the pptx you uploaded. Re-export and replace the same file
-   whenever the deck changes.
-3. **LinkedIn / Instagram** — search each HTML file for `REPLACE-ME` and
-   swap in your actual profile URLs (appears in the nav bar on every page,
-   plus once more on `video.html`).
-4. **Video page** — search `video.html` for `REPLACE_VIDEO_ID_1/2/3`. Grab
-   the ID from a YouTube URL (the part after `watch?v=`) and drop it in.
-5. **Writing page** — each entry is a `.win` block in `writing.html`. Copy
-   one to add a new piece; give the button and panel matching, unique `id`s
-   (e.g. `panel-4`) so the expand/collapse script can tell them apart.
-6. **About Me photo** — swap `assets/img/profile-headshot.png` for a current
-   photo any time (same file name, or update the `src` in `index.html`).
-7. **Trifold cards** on the homepage currently point at Writing/Video with
-   placeholder thumbnails — once you have a favorite piece and edit, swap in
-   a real image and short description the same way the Engineering card
-   already works.
+You can't see changes on shanewmorton.com until they're merged, so run the
+site on your own computer first.
 
-## Notes
+**Easiest: open the file**
 
-- No build step — plain HTML/CSS/JS. Push the whole folder to a GitHub Pages
-  repo and it works as-is.
-- The nav bar is duplicated at the top of each HTML file (no templating
-  system) — if you edit it, update all four files.
-- Fonts use a system stack (Tahoma/Segoe UI/Verdana) to match the Windows-XP
-  look authentically on Windows and gracefully elsewhere — no external font
-  loading needed.
+1. Open the project folder in File Explorer.
+2. Double-click `index.html`. It opens in your browser.
+
+**Better: run a local server** (closer to how GitHub Pages behaves)
+
+1. Install [Python](https://www.python.org/downloads/) if you don't have it.
+   Tick **"Add python.exe to PATH"** in the installer.
+2. Open the project folder in File Explorer, click the address bar, type
+   `cmd`, and press Enter.
+3. Run:
+   ```
+   py -m http.server 8000
+   ```
+4. Open <http://localhost:8000> in your browser.
+5. Press `Ctrl+C` in the window to stop it.
+
+Alternative: in VS Code, install the **Live Server** extension, right-click
+`index.html`, and choose **Open with Live Server**.
+
+After you edit a file, refresh with `Ctrl+Shift+R` so the browser doesn't show
+a cached copy.
+
+### Check it on a phone screen
+
+- **In the browser:** press `F12`, then `Ctrl+Shift+M` for device mode. Try
+  375px wide (phone), 768px (tablet) and 1280px (desktop). The nav should
+  collapse into a **Menu** button on phones, and nothing should scroll
+  sideways.
+- **On a real phone:** run the server above, find your PC's IP by running
+  `ipconfig` and looking for "IPv4 Address", then open `http://<that-ip>:8000`
+  on a phone connected to the same Wi-Fi. If it won't load, allow Python
+  through Windows Firewall when prompted.
+
+## Common edits
+
+- **Resume / portfolio:** replace the PDFs in `assets/docs/`, keeping the same
+  file names.
+- **Photo:** replace `assets/img/profile-headshot.png`.
+- **Featured work:** edit the cards in `index.html` (`trifold__card`).
+- **Nav links:** the nav is copied at the top of each HTML file, so edit all
+  of them.
+- **Spacing and sizes:** use the `--space-*` and `--fs-*` variables at the top
+  of `style.css`.
+- **Colors:** the main palette is in the variables at the top of `style.css`.
