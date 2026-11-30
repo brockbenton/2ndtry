@@ -554,7 +554,7 @@ main{ display: block; padding-bottom: var(--space-7); }
   gap: var(--space-5);
 }
 @media (min-width: 801px){
-  .trifold__grid{ grid-template-columns: repeat(3, 1fr); }
+  .trifold__grid{ grid-template-columns: repeat(2, 1fr); }
 }
 
 .trifold__card{ text-decoration: none; display: flex; }
