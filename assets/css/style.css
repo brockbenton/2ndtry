@@ -95,6 +95,7 @@
 
   /* -- minimum comfortable tap target -- */
   --tap: 44px;
+  --nav-h: 38px;   /* height shared by every nav button */
 
   /* -- legacy names (in case any HTML still uses them) -- */
   --accent-green:      var(--accent);
@@ -204,7 +205,7 @@ li + li{ margin-top: .35em; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2) var(--space-4);
+  gap: var(--space-2);
 }
 
 /* Phones: brand on the left, Menu button on the right, links collapse
@@ -217,7 +218,7 @@ li + li{ margin-top: .35em; }
   align-items: center;
   gap: var(--space-2);
   min-height: var(--tap);
-  padding: 0 var(--space-3);
+  padding: 0 .75rem;
   border-radius: 4px;
   border: 1px solid rgba(var(--shadow-rgb), .4);
   background: linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 60%);
@@ -238,7 +239,7 @@ li + li{ margin-top: .35em; }
 
 /* With JS, links start collapsed on phones and open via the toggle. */
 .js .taskbar__links{ display: none; flex: 1 1 100%; }
-.js .taskbar__links.is-open{ display: flex; }
+.js .taskbar__links.is-open{ display: grid; }
 
 @media (min-width: 801px){
   .taskbar__inner{ flex-wrap: nowrap; justify-content: center; padding-inline: 1.25rem; }
@@ -252,14 +253,15 @@ li + li{ margin-top: .35em; }
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  padding: .4rem .75rem;
+  padding: 0 .75rem;
+  min-height: var(--nav-h);
   border-radius: 4px;
   background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%);
   border: 1px solid var(--accent-edge);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 4px rgba(0,0,0,.2);
   color: var(--on-accent);
   font-weight: 700;
-  font-size: .95rem;
+  font-size: .9rem;
   text-decoration: none;
   text-shadow: 0 1px 0 rgba(255,255,255,.35);
   white-space: nowrap;
@@ -277,6 +279,12 @@ li + li{ margin-top: .35em; }
   padding: 0;
 }
 .taskbar__links li{ margin: 0; }
+/* Phones: links form an even two-column grid of equal-size buttons. */
+@media (max-width: 800px){
+  .taskbar__links{ display: grid; grid-template-columns: 1fr 1fr; flex: 1 1 100%; }
+  .taskbar__links li:last-child:nth-child(odd){ grid-column: 1 / -1; }
+  .taskbar__link{ width: 100%; justify-content: center; }
+}
 @media (min-width: 801px){
   .taskbar__links{ flex-wrap: nowrap; gap: .4rem; }
 }
@@ -286,13 +294,13 @@ li + li{ margin-top: .35em; }
   align-items: center;
   gap: .35rem;
   white-space: nowrap;
-  padding: .45rem .65rem;
-  min-height: 36px;
+  padding: 0 .75rem;
+  min-height: var(--nav-h);
   border-radius: 4px;
   border: 1px solid rgba(var(--shadow-rgb), .4);
   background: linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 60%);
   color: var(--on-chrome-soft);
-  font-size: .82rem;
+  font-size: .85rem;
   font-weight: 600;
   text-decoration: none;
   box-shadow: inset 0 1px 0 rgba(255,255,255,.22);
@@ -300,7 +308,7 @@ li + li{ margin-top: .35em; }
 .taskbar__link svg{ width: 14px; height: 14px; flex: 0 0 auto; }
 /* Touch screens: bigger targets for nav links and buttons */
 @media (pointer: coarse){
-  .taskbar__link, .btn{ min-height: var(--tap); }
+  .taskbar__brand, .taskbar__link, .btn{ min-height: var(--tap); }
 }
 .taskbar__link:hover{
   background: linear-gradient(180deg, rgba(255,255,255,.32) 0%, rgba(255,255,255,.05) 60%);
