@@ -411,6 +411,37 @@ main{ display: block; padding-bottom: 3.5rem; }
 }
 .about__content :is(h2,h3){ color: var(--ink); }
 
+/* =========================================================
+   Coursework + skills lists (definition-style grids)
+   ========================================================= */
+
+.coursework__list,
+.skills__list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem 1.5rem;
+  align-items: start;
+}
+.skills__list{ grid-template-columns: repeat(2, 1fr); }
+.coursework__list li,
+.skills__list li{
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+.coursework__list strong,
+.skills__list strong{
+  display: block;
+  margin-bottom: 0.25rem;
+}
+@media (max-width: 800px){
+  .coursework__list,
+  .skills__list{ grid-template-columns: 1fr; }
+}
+
 @media (max-width: 700px){
   .about-window .win__body{
     grid-template-columns: 1fr;
@@ -527,6 +558,17 @@ main{ display: block; padding-bottom: 3.5rem; }
   gap: 1rem;
   padding: 1.25rem 1.5rem;
   margin-bottom: 2rem;
+}
+.portfolio-cta__icon{
+  background: var(--accent-dark);
+  width: 20px;
+  height: 20px;
+  border-radius: 3px;
+}
+.portfolio-cta__text{
+  margin: 0;
+  flex: 1;
+  color: var(--ink);
 }
 
 /* =========================================================
