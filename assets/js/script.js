@@ -1,5 +1,5 @@
 // Shane Morton — personal site
-// Expand/shrink accordion used on writing.html.
+// Expand/shrink accordion used on media.html.
 // Each accordion item is a button (title bar) + a content panel.
 // Clicking the button toggles the panel open/closed and animates
 // its height so it visibly "expands out" instead of snapping.
