@@ -132,9 +132,12 @@
 
 html{
   scroll-behavior: smooth;
-  /* Solid dark base so the overscroll bounce and any area outside the
-     body never shows white. Matches the body gradient's middle stop. */
+  /* Dark base for the overscroll bounce so it never shows white. The body
+     paints over this inside the page; outside it, this gradient repeats,
+     so the area above the page shows the bottom stop (--sky-top) and the
+     area below shows the top stop (--sky-bottom), matching the page ends. */
   background-color: var(--sky-mid);
+  background-image: linear-gradient(180deg, var(--sky-bottom) 0%, var(--sky-top) 100%);
 }
 
 body{
