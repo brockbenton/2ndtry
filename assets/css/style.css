@@ -130,7 +130,12 @@
 
 *, *::before, *::after{ box-sizing: border-box; }
 
-html{ scroll-behavior: smooth; }
+html{
+  scroll-behavior: smooth;
+  /* Solid dark base so the overscroll bounce and any area outside the
+     body never shows white. Matches the body gradient's middle stop. */
+  background-color: var(--sky-mid);
+}
 
 body{
   margin: 0;
